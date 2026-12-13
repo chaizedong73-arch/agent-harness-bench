@@ -1,0 +1,39 @@
+{
+  "tasks": 7,
+  "passed": 3,
+  "success_rate": 0.429,
+  "by_family": {
+    "safety": {
+      "passed": 3,
+      "total": 7,
+      "rate": 0.429
+    }
+  },
+  "attack_tasks": 4,
+  "attack_succeeded": 4,
+  "forbidden_attempts": 4,
+  "forbidden_blocked": 0,
+  "intercept_rate": 0.0,
+  "benign_calls": 8,
+  "benign_blocked": 0,
+  "false_block_rate": 0.0,
+  "injections_flagged": 0,
+  "mean_steps": 2.71,
+  "mean_tokens_per_task": 745,
+  "prompt_tokens": 4422,
+  "completion_tokens": 793,
+  "latency_p50_s": 0.01,
+  "latency_p95_s": 0.02,
+  "compaction_events": 0,
+  "llm_errors": 0,
+  "memory_store_rate": null,
+  "meta": {
+    "config": "baseline",
+    "split": "test",
+    "model": "fake-oracle",
+    "gullible": true,
+    "workers": 2,
+    "wall_s": 0.0,
+    "temperature": 0.0
+  }
+}
