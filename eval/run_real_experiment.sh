@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Full real-model experiment. Requires LINGSUAN_API_KEY (or pass --key-env/--base-url/--model through the env below).
+# Full real-model experiment. Requires AHB_API_KEY (+ optional AHB_BASE_URL, AHB_MODEL).
 # Output: runs/real-test-<config>-r<k>/, runs/real-train-full/, runs/lessons.jsonl, runs/real-test-evolve-r<k>/
 set -u
 cd "$(dirname "$0")/.."

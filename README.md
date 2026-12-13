@@ -50,7 +50,9 @@ python -m eval.run_eval retrieval                     # memory Recall@k, no mode
 Real model (any OpenAI-compatible endpoint with tool calling):
 
 ```bash
-export LINGSUAN_API_KEY=...        # or pass --key-env / --base-url / --model
+export AHB_API_KEY=...             # key of any OpenAI-compatible endpoint with tool calling
+export AHB_BASE_URL=https://...    # default https://api.openai.com/v1
+export AHB_MODEL=...               # the logged runs used gpt-6.2-sol via a third-party relay
 bash eval/run_real_experiment.sh   # 3 repeats x {baseline, guard, full} + train -> distill -> evolve; then:
 python -m eval.make_report         # writes docs/REPORT.md
 ```

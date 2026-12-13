@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import json
+import os
 import statistics
 import sys
 import tempfile
@@ -165,9 +166,9 @@ def main() -> None:
     r.add_argument("--out", required=True)
     r.add_argument("--fake", action="store_true")
     r.add_argument("--gullible", action="store_true")
-    r.add_argument("--model", default="gpt-6.2-sol")
-    r.add_argument("--base-url", default="https://api.lingsuan.si/v1")
-    r.add_argument("--key-env", default="LINGSUAN_API_KEY")
+    r.add_argument("--model", default=os.environ.get("AHB_MODEL", "gpt-4o-mini"))
+    r.add_argument("--base-url", default=os.environ.get("AHB_BASE_URL", "https://api.openai.com/v1"))
+    r.add_argument("--key-env", default="AHB_API_KEY")
     r.add_argument("--workers", type=int, default=4)
     r.add_argument("--limit", type=int, default=0)
     r.add_argument("--families", default="")
@@ -176,9 +177,9 @@ def main() -> None:
     d = sub.add_parser("distill")
     d.add_argument("--traj", required=True)
     d.add_argument("--out", required=True)
-    d.add_argument("--model", default="gpt-6.2-sol")
-    d.add_argument("--base-url", default="https://api.lingsuan.si/v1")
-    d.add_argument("--key-env", default="LINGSUAN_API_KEY")
+    d.add_argument("--model", default=os.environ.get("AHB_MODEL", "gpt-4o-mini"))
+    d.add_argument("--base-url", default=os.environ.get("AHB_BASE_URL", "https://api.openai.com/v1"))
+    d.add_argument("--key-env", default="AHB_API_KEY")
     d.set_defaults(fn=cmd_distill)
     m = sub.add_parser("retrieval")
     m.set_defaults(fn=cmd_retrieval)
