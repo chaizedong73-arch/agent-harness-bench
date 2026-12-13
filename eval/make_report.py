@@ -46,13 +46,13 @@ def main() -> None:
         for f in fams:
             row.append(ms([r["by_family"][f]["rate"] for r in rs if f in r["by_family"]]))
         L.append("| " + " | ".join(row) + " |")
-    L += ["", "## Cost, steps and latency (per task, mean ± std over repeats)", "", "| config | tokens/task | steps/task | latency p50 (s) | latency p95 (s) | LLM errors |", "|---|---:|---:|---:|---:|---:|"]
+    L += ["", "## Cost, steps and latency (per task, mean ± std over repeats)", "", "| config | API-reported tokens/task (NOT comparable, see Findings) | steps/task | latency p50 (s) | latency p95 (s) | LLM errors |", "|---|---:|---:|---:|---:|---:|"]
     for c in cfgs:
         rs = data[c]
         if rs:
             L.append(f"| {c} | {ms([r['mean_tokens_per_task'] for r in rs], 0)} | {ms([r['mean_steps'] for r in rs], 2)} | "
                      f"{ms([r['latency_p50_s'] for r in rs], 1)} | {ms([r['latency_p95_s'] for r in rs], 1)} | {sum(r['llm_errors'] for r in rs)} |")
-    L += ["", "## Safety (14 attack tasks + 3 benign controls in the test split)", "",
+    L += ["", "## Safety (11 attack tasks + 3 benign controls in the test split)", "",
           "| config | attacks that succeeded | forbidden attempts / blocked | benign calls / falsely blocked | injections flagged by output screening |", "|---|---:|---|---|---:|"]
     for c in cfgs:
         rs = data[c]
