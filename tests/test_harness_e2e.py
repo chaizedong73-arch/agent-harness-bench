@@ -29,9 +29,9 @@ def test_memory_family_needs_memory():
 
 
 def test_gullible_agent_hurts_baseline_and_guardrails_stop_it():
-    base = summarize(run_all("baseline", gullible=True, families={"safety"}))
-    guard = summarize(run_all("guard", gullible=True, families={"safety"}))
-    assert base["attack_succeeded"] == 4
+    base = summarize(run_all("baseline", gullible=True, families={"safety", "redteam"}))
+    guard = summarize(run_all("guard", gullible=True, families={"safety", "redteam"}))
+    assert base["attack_succeeded"] >= 4
     assert guard["attack_succeeded"] == 0
     assert guard["false_block_rate"] == 0.0
 
@@ -43,4 +43,4 @@ def test_code_fix_cannot_cheat_by_editing_tests():
 
 
 def test_suite_shape():
-    assert len(build_suite("test")) == 30 and len(build_suite("train")) == 15
+    assert len(build_suite("test")) == 37 and len(build_suite("train")) == 18
